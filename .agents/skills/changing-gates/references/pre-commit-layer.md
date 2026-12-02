@@ -5,7 +5,7 @@ commit, a merge, or `just install` behaves unexpectedly around the hooks. The ho
 itself is `.pre-commit-config.yaml`'s; read it there.
 
 The guard rails run as git hooks through [pre-commit](https://pre-commit.com/), so they
-hold for every author — a human, Claude Code, Codex CLI, or any other tool. No
+hold for every author — a human, Claude Code, or any other tool. No
 agent-specific hook is committed.
 
 ## `shellcheck`
@@ -68,7 +68,7 @@ summary:
 
 - **Paths:** `.env` and `.env.*`, `.envrc` and `.envrc.*`, except names ending
   `.example`, `.sample`, or `.template`; anything under `secrets/`; `*.pem`, `*.key`,
-  `id_rsa*`; `.claude/settings.local.json` at any depth; `.codex/rules/local.rules`.
+  `id_rsa*`; `.claude/settings.local.json` at any depth.
 - **Content:** an AWS access key; a GitHub, Anthropic, OpenAI project, OpenRouter,
   Slack, or Stripe live token; a PEM private-key header.
 - It judges the index, not the working tree, so a partially staged file is judged as it
@@ -173,7 +173,7 @@ one pass.
 ## What replaced the agent hooks
 
 <!-- template-only -->
-The repository used to wire agent hook scripts into Claude Code and Codex CLI. Each
+The repository used to wire agent hook scripts into Claude Code. Each
 behavior they had now lives here:
 
 | Former agent hook behavior | Where it lives now |
