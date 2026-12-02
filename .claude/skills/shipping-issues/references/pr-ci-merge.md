@@ -123,7 +123,7 @@ merge state.
 Merge as soon as CI reports `verdict: PASS` for the current head and call `land_pr.sh`
 in that same turn. Do not ask whether to merge, and do not report the green CI and wait:
 a branch reviewed at step 4 with green CI is the approval. No review of the PR is waited
-for, requested (`@codex review` or any other comment) or polled, and no review thread is
+for, requested (by any comment) or polled, and no review thread is
 read, replied to or resolved. Read `result:` and `issue:`. Every result, and the two
 that must never read as success: [landing-outcomes.md](landing-outcomes.md). Record
 (`--event merged ...`).
