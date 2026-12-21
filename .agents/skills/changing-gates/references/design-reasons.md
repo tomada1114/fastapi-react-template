@@ -38,7 +38,7 @@ has to copy a command list.
 
 A check in one agent's hook misses every other author. The pre-commit layer runs the
 same staged-secret, lint, type, spelling, and mirror checks on every commit by anyone —
-a human, Claude Code, Codex CLI, another tool — and linked worktrees share the primary
+a human, Claude Code, another tool — and linked worktrees share the primary
 checkout's hooks. What it cannot see is in
 [pre-commit-layer.md](pre-commit-layer.md) › "When the hooks run, and when they do not";
 the weekly gitleaks scan covers committed history.

@@ -31,7 +31,7 @@ Both hold a `tests` package, so each tree runs on its own.
 | `backend/src/my_app/<layer>/<module>.py` (`core`, `adapters`, `api`) | `backend/tests/<layer>/test_<module>.py` |
 | A top-level app module (`settings.py`, `composition.py`) | `backend/tests/test_<module>.py` |
 | `scripts/<script>.py` | `tests/test_<script>.py` |
-| Agent tier definitions in `.claude/agents/` and `.codex/agents/` | `tests/test_agent_tiers.py` |
+| Agent tier definitions in `.claude/agents/` | `tests/test_agent_tiers.py` |
 | A cross-file rule of the agent harness (skills, AGENTS.md's Skills table, `just` recipes named in docs, ruleset contexts, labels, workflow hygiene) | `tests/harness/test_<family>.py`, run by `just check-harness` |
 
 - A new module gets its test file in the same commit as the module. **BACKGROUND:**
