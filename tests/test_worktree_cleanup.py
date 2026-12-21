@@ -50,13 +50,13 @@ def test_preview_is_default_and_forwards_only_named_branches(
     monkeypatch.setattr(module.subprocess, "run", fake_run)
 
     result = module.main(
-        ["--root", str(root), "--branch", "codex/123-example"],
+        ["--root", str(root), "--branch", "feature/123-example"],
         cleanup_script=helper,
     )
 
     assert result == 0
     assert Path(calls[0][0]).name == "git"
-    assert calls[0][1:] == ["check-ref-format", "--branch", "codex/123-example"]
+    assert calls[0][1:] == ["check-ref-format", "--branch", "feature/123-example"]
     assert Path(calls[1][0]).name == "bash"
     assert calls[1][1:] == [
         str(helper),
@@ -64,7 +64,7 @@ def test_preview_is_default_and_forwards_only_named_branches(
         str(root.resolve()),
         "--merged-only",
         "--branch",
-        "codex/123-example",
+        "feature/123-example",
         "--dry-run",
     ]
     assert "Dry run only" in capsys.readouterr().out
@@ -89,14 +89,14 @@ def test_apply_requires_an_explicit_scope_and_omits_dry_run(
     monkeypatch.setattr(module.subprocess, "run", fake_run)
 
     result = module.main(
-        ["--root", str(root), "--branch", "codex/123-example", "--apply"],
+        ["--root", str(root), "--branch", "feature/123-example", "--apply"],
         cleanup_script=helper,
     )
 
     assert result == 0
     assert Path(calls[-1][0]).name == "bash"
     assert "--branch" in calls[-1][1:]
-    assert "codex/123-example" in calls[-1][1:]
+    assert "feature/123-example" in calls[-1][1:]
     assert "--dry-run" not in calls[-1][1:]
     assert "Ignored files" in capsys.readouterr().out
 
@@ -118,7 +118,7 @@ def test_missing_root_fails_before_running_cleanup(
     monkeypatch.setattr(module.subprocess, "run", fake_run)
 
     result = module.main(
-        ["--root", str(tmp_path / "missing"), "--branch", "codex/123-example"],
+        ["--root", str(tmp_path / "missing"), "--branch", "feature/123-example"],
         cleanup_script=helper,
     )
 
