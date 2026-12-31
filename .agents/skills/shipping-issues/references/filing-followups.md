@@ -108,9 +108,7 @@ file nothing.
 
 ## What the body needs
 
-Give the body what the next session needs and cannot cheaply re-derive (drafting
-several bodies from already-verified findings can go to the `worker` tier —
-[cost-discipline.md#tier-assignment](cost-discipline.md#tier-assignment)):
+Give the body what the next session needs and cannot cheaply re-derive:
 
 - the observed defect with `file:line`;
 - why it matters in this codebase's terms;
@@ -132,7 +130,7 @@ is large or touches many files — size is not the test, an undecided approach i
 Treat the label as temporary, and write the body accordingly. Every issue filed this way
 gets a design decision at
 [SKILL.md step 8b](../SKILL.md#8b-unblock-held-designs-in-the-background) — by a
-background `architect` where the host allows, inline otherwise — which decides the
+background sub-agent where the host allows, inline otherwise — which decides the
 approach from the repo and the issue thread, records it as a comment, and clears the
 block — often within this same run. So name the open questions precisely, and separate
 the two kinds: the ones answerable from this codebase, which that decision will answer,

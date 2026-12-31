@@ -1,9 +1,9 @@
 # CI repair (brief)
 
 Used at [SKILL.md step 6](../SKILL.md#6-ci-to-green), only after `ci_watch.sh` returns
-`FAIL`, one PR at a time — run inline, or handed to **`executor`** for attempts 1–2 and
-to **`architect`** from attempt 3, once the same failure has survived two attempts in a
-row. A repeat attempt on the same tier continues the same agent where the host allows.
+`FAIL`, one PR at a time — run inline, or handed to a sub-agent. The second attempt
+continues the same agent where the host allows; attempt 3 goes to a fresh one, once the
+same failure has survived two attempts in a row.
 
 Write the failing log to a file **outside** the working directory first
 (`<runstate>/ci/<pr>.log`) — a stray untracked file inside it makes cleanup skip the

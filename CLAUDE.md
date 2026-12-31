@@ -18,7 +18,3 @@ above). This file only records what Claude Code adds on top of them.
 - Each area's `CLAUDE.md` (`backend/CLAUDE.md`) only imports the `AGENTS.md`
   beside it, which Claude Code loads once it reads or edits a file in that
   directory: edit the area's `AGENTS.md`, never its `CLAUDE.md`.
-- Hand a step to a sub-agent tier by `subagent_type` — `executor`, `architect`,
-  `scout`, or `worker` — never by a bare `model`, which runs at the session's default
-  effort rather than the tier's. The definitions in `.claude/agents/` shadow
-  same-named ones in `~/.claude/agents/` inside this repository.

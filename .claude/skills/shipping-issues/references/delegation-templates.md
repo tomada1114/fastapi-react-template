@@ -2,9 +2,9 @@
 
 ## Table of Contents
 
-- [Inline or by tier](#inline-or-by-tier)
+- [Inline or delegated](#inline-or-delegated)
 - [Standing prohibitions for every brief](#standing-prohibitions-for-every-brief)
-- [Priority research and labeling](#priority-research-and-labeling-executor)
+- [Priority research and labeling](#priority-research-and-labeling)
 - [Implementation](#implementation-step-3)
 - [Review fix, parallel mode](#review-fix-parallel-mode-step-4)
 - [Review fallback](#review-fallback-step-4)
@@ -18,21 +18,17 @@ every GitHub **write** (opening the PR, `link_check.sh`, `land_pr.sh`, labels, c
 every wait (`ci_watch.sh`), and every merge-gating judgment — triaging the review's
 findings included; a brief only touches code inside the checkout.
 
-## Inline or by tier
+## Inline or delegated
 
 Every brief below runs **inline by default**: this session fills it and follows it
 itself, in the same `{workdir}`, under the same prohibitions and the same return
-contract. On a host with named sub-agents — the tiers AGENTS.md's "Sub-agents" defines —
-a brief may instead be handed to the tier its section names (`executor`, `architect`,
-`scout`, or `worker` — the last only for tool-free drafting, never code). Spawn by the tier's
-**name**, never by a bare model name or a per-spawn `model` parameter: the tier carries
-its effort with it, and a bare model runs at whatever effort the session has. Which tier
-takes which brief, and why:
-[cost-discipline.md#tier-assignment](cost-discipline.md#tier-assignment).
+contract. On a host with sub-agents a brief may instead be handed to one. **No spawn
+names a model or an effort**: each is a general-purpose sub-agent that inherits this
+session's. What a step buys by delegating:
+[cost-discipline.md#what-is-delegated](cost-discipline.md#what-is-delegated).
 
-A patch round or a repeat CI repair on the same tier **continues the same agent** where
-the host allows it; spawn a fresh one only on a tier change — a fresh spawn re-reads the
-whole repository the first run already learned.
+A patch round or a second CI repair **continues the same agent** where the host allows
+it: a fresh spawn re-reads the whole repository the first run already learned.
 
 **Reading its own issue — and the parent issue its `Part of: #<N>` line names, when it
 has one — is the only GitHub call a brief makes.** Pasting a full issue body into the
@@ -85,7 +81,7 @@ The design brief is the one named exception to the first rule: it writes two spe
 things to GitHub (a design comment, a label clear) as its whole purpose, spelled out in
 its own template.
 
-## Priority research and labeling (`executor`)
+## Priority research and labeling
 
 Used only when more than ~3 open issues still lack a `priority:` label, or when the top
 rows of a labeled backlog are close enough that the pick needs evidence. On a fully
@@ -103,15 +99,13 @@ Prompt body: [agent-priority-research.md](agent-priority-research.md). Fill its
 
 ## Implementation (step 3)
 
-One brief per issue. **`executor` is the default; **`architect` when the issue is
-foundational** — architecture or a skeleton, an interface/port/schema, or a skill,
-instruction file, or gate whose shape the rest of the backlog copies. The test is blast
-radius, not difficulty:
-[cost-discipline.md#the-foundation-exception-architect-for-what-the-backlog-builds-on](cost-discipline.md#the-foundation-exception-architect-for-what-the-backlog-builds-on).
-A resume/patch run stays on the tier its first run used. In parallel mode hand off every
-brief in the batch **before waiting on any** — in one message where the host batches
-spawns; started one after another they run one after another, which is the whole thing
-this mode exists to avoid.
+One brief per issue. When the issue is **foundational** — architecture or a skeleton, an
+interface/port/schema, or a skill, instruction file, or gate whose shape the rest of the
+backlog copies — say so in the brief. The test is blast radius, not difficulty:
+[cost-discipline.md#foundational-issues-what-the-backlog-builds-on](cost-discipline.md#foundational-issues-what-the-backlog-builds-on).
+In parallel mode hand off every brief in the batch **before waiting on any** — in one
+message where the host batches spawns; started one after another they run one after
+another, which is the whole thing this mode exists to avoid.
 
 Prompt body: [agent-implementation.md](agent-implementation.md).
 
@@ -122,7 +116,7 @@ Only for findings this session has already read and accepted, in parallel mode.
 the main checkout sitting on the default branch — the wrong tree — so the review runs
 read-only and the writing is delegated here instead
 ([SKILL.md step 4](../SKILL.md#4-review-the-branch)). Zero accepted findings → nothing to
-run. One **`executor`** per branch that has any, always inside that branch's own
+run. One sub-agent per branch that has any, always inside that branch's own
 `{workdir}`.
 
 Prompt body: [agent-review-fix.md](agent-review-fix.md).
@@ -131,7 +125,7 @@ Prompt body: [agent-review-fix.md](agent-review-fix.md).
 
 Only when this session's host will not let it launch `/code-review` directly — see
 [SKILL.md step 4](../SKILL.md#4-review-the-branch). One independent, **read-only**
-`architect` against the branch; never this session re-reading its own diff.
+sub-agent against the branch; never this session re-reading its own diff.
 
 Prompt body: [agent-review-fallback.md](agent-review-fallback.md).
 
@@ -140,16 +134,16 @@ Prompt body: [agent-review-fallback.md](agent-review-fallback.md).
 Only after `ci_watch.sh` returns `FAIL`. Write the failing log to a file **outside** the
 working directory first (`<runstate>/ci/<pr>.log`) — a stray untracked file inside it
 makes cleanup skip the directory as dirty, and a commit convention that stages
-everything would land the log in the change. **`executor`** for attempts 1–2 (the second
-continues the first agent where the host allows); **`architect`** from attempt 3, once
-the same failure has survived two attempts in a row. One PR at a time.
+everything would land the log in the change. The second attempt continues the first
+agent where the host allows; attempt 3 goes to a fresh sub-agent, once the same failure
+has survived two attempts in a row. One PR at a time.
 
 Prompt body: [agent-ci-repair.md](agent-ci-repair.md).
 
 ## Design decision (step 8b)
 
 Used at [SKILL.md step 8b](../SKILL.md#8b-unblock-held-designs-in-the-background), one
-brief per design-blocked issue: **`architect` in the background** on a host that reports
+brief per design-blocked issue: **in the background** on a host that reports
 background completion — this session hands a round off and goes straight back to
 shipping — otherwise inline, at the point described there.
 

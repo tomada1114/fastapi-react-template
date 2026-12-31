@@ -45,13 +45,13 @@ full output; what the smoke run turns up goes to step 8.
 
 Fill [agent-implementation.md](agent-implementation.md) per issue
 ([delegation-templates.md](delegation-templates.md) holds the rules every brief shares).
-Where the host has named sub-agents, hand it to **`executor`** by default and to
-**`architect`** when the issue is foundational — blast radius, not difficulty
-([the foundation exception](cost-discipline.md#the-foundation-exception-architect-for-what-the-backlog-builds-on)).
+Where the host has sub-agents, hand it to one, saying in the brief when the issue is
+foundational — blast radius, not difficulty
+([foundational issues](cost-discipline.md#foundational-issues-what-the-backlog-builds-on)).
 A change small enough that the handoff costs more than the work is implemented here
 rather than handed off
-([the floor](cost-discipline.md#the-floor-too-small-to-delegate)). With no tiers — a
-host without named sub-agents — follow the brief inline, one issue at a time,
+([the floor](cost-discipline.md#the-floor-too-small-to-delegate)). On a host without
+sub-agents, follow the brief inline, one issue at a time,
 and run the batch **serial**: plan with `--max-parallel 1` and create no worktrees. Each
 worktree costs a dependency install and a baseline, and with one writer working through
 them in turn it buys no concurrency.
@@ -73,8 +73,8 @@ each returned field is for:
 | `MEASURE`                    | [Triage](#triaging-the-findings) — what the review's findings are checked against.                                                                                                                                                                             |
 | `SCOPE-NOTES` / `FOLLOW-UPS` | [Step 8](../SKILL.md#8-close-out-the-findings-the-run-turned-up).                                                                                                                                                                                                         |
 
-At most **2 patch rounds** on top of the first run, on the same tier — continuing the
-same agent where the host allows, a fresh one only on a tier change. A third miss is
+At most **2 patch rounds** on top of the first run, continuing the same agent where the
+host allows. A third miss is
 `NEEDS-CLARIFICATION`, not another round. A run that returned without a report, stopped
 before pushing, or missed or widened the spec: [recovery.md](recovery.md) — never
 re-spawn an agent that returned without its report.
@@ -92,8 +92,8 @@ the branch second. The review forks outside this context, so only its findings a
 - **Parallel mode:** never `--fix` — the main checkout sits on the default branch
   ([why](recovery.md#--fix-and-why-it-is-serial-mode-only)). Review every branch of the
   batch read-only, triage them all, then hand each branch's accepted findings to one
-  `executor` ([agent-review-fix.md](agent-review-fix.md)), all in one message.
-- **Host cannot launch `/code-review`:** one read-only `architect` against the branch
+  sub-agent ([agent-review-fix.md](agent-review-fix.md)), all in one message.
+- **Host cannot launch `/code-review`:** one read-only sub-agent against the branch
   ([agent-review-fallback.md](agent-review-fallback.md);
   [recovery.md](recovery.md#code-review-cannot-be-launched)).
 
@@ -127,7 +127,7 @@ and put it in the step 10 report; no PR opens for it.
 
 Apply them **in the branch's own `<workdir>`** — never the main checkout in parallel
 mode: with `--fix` in serial mode, inline, or by handing
-[agent-review-fix.md](agent-review-fix.md) to **`executor`** with the accepted findings
+[agent-review-fix.md](agent-review-fix.md) to a sub-agent with the accepted findings
 as its list (the parallel path). A review with zero accepted findings gets no fix run.
 **Keep the `F<n>` numbers** — the fix brief returns `APPLIED`/`REJECTED` against those
 same numbers, and without them the returned lines cannot be matched back to what was

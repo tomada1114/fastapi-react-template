@@ -1,16 +1,16 @@
 # Cost discipline
 
-What this skill keeps out of the main context, why the run count is what it is, and why
-each brief goes to the tier it goes to. Read it when deciding whether to delegate a
-step, before changing a run count, or when asked which effort the pre-PR review runs at.
+What this skill keeps out of the main context, why the run count is what it is, and what
+each spawn buys. Read it when deciding whether to delegate a step, before changing a run
+count, or when asked which effort the pre-PR review runs at.
 
 ## Table of Contents
 
 - [Code review effort](#code-review-effort)
 - [What the startup costs](#what-the-startup-costs)
 - [Run budget](#run-budget)
-- [Tier assignment](#tier-assignment)
-  - [The foundation exception: `architect` for what the backlog builds on](#the-foundation-exception-architect-for-what-the-backlog-builds-on)
+- [What is delegated](#what-is-delegated)
+  - [Foundational issues: what the backlog builds on](#foundational-issues-what-the-backlog-builds-on)
   - [The floor: too small to delegate](#the-floor-too-small-to-delegate)
 - [What parallel mode costs](#what-parallel-mode-costs)
 
@@ -35,7 +35,7 @@ context — the finders' reads never reach here, only the findings do. Effort co
 much of that runs:
 
 **`medium` is the standing effort, for every branch.** The owner chose it
-over `low`: the implementation is usually a delegated `executor` run, and a one-pass
+over `low`: the implementation is usually a sub-agent's run, and a one-pass
 review on top of a delegated implementation leaves nobody reading the change with any
 depth.
 
@@ -94,7 +94,7 @@ confirming it costs a couple of targeted reads.
 
 Two things scale that count beyond the issue list itself, both deliberately bounded:
 
-- **Design decisions (step 8b)** — one `architect` run per design-blocked issue, capped
+- **Design decisions (step 8b)** — one run per design-blocked issue, capped
   at 3 in flight when they run in the background. Inline (no background completion),
   each is one decision this session makes between issues: this run's own filings plus at
   most 3 backlog designs, and every one counts against the run budget like a patch round
@@ -110,37 +110,25 @@ Two things scale that count beyond the issue list itself, both deliberately boun
   shipped what it filed, and then what _that_ filed, has no termination condition and no
   budget the user agreed to. Depth 1, then stop and report.
 
-## Tier assignment
+## What is delegated
 
-Every step runs inline unless the host has named sub-agents (AGENTS.md's "Sub-agents").
-Where it does, a brief goes to a tier **by name**, never by a bare model name: the tier
-pins its own effort, which a per-spawn `model` cannot carry.
+Work is not split by model. Every step runs inline unless the host has sub-agents; where
+it does, every spawn is a general-purpose sub-agent that inherits this session's model
+and effort. A spawn buys context isolation, parallelism, or an independent reading,
+never a cheaper or stronger model.
 
-| Brief                      | Tier                                                                                                                                                                                          |
-| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Priority research (step 2) | `executor`                                                                                                                                                                                    |
-| Implementation (step 3)    | `executor`; `architect` when [foundational](#the-foundation-exception-architect-for-what-the-backlog-builds-on)         |
-| Review fix, parallel mode (step 4) | `executor`                                                                |
-| Review fallback (step 4)   | `architect`, read-only                                                                |
-| CI repair (step 6)         | `executor` for attempts 1–2; `architect` from attempt 3                                                                                                                                       |
-| Follow-up or PR body drafting, from findings this session already verified | `worker` — single-shot, no repository tools; never code changes or review fixes |
-| Design decision (step 8b)  | `architect`                                                                                                                                                                                   |
+A CI failure that survives two attempts in a row goes to a fresh sub-agent: two failures
+mean the first one's reading of the cause is wrong. The review fallback goes to a
+sub-agent because the reader must not be the session that wrote or judged the change.
+The design decision is the only brief here that writes to GitHub (one comment, one
+label) and the only one that writes no code at all.
 
-Implementation, priority research and review fixes are fully specified work with a clear
-pass/fail — the `executor` shape — with a step up below. CI repair
-escalates once the same failure survives two attempts in a row: persistent failure is a
-sign the spec (or the fix) needs more judgment, not more mechanical retries. Design
-decisions are `architect` because their spec is genuinely unresolved — deciding an
-approach nobody has decided is the least mechanical work this skill delegates, and a bad
-decision recorded on an issue outlives the run that made it. It is also the only brief here that writes to GitHub (one
-comment, one label) and the only one that writes no code at all.
-
-### The foundation exception: `architect` for what the backlog builds on
+### Foundational issues: what the backlog builds on
 
 Some issues are not "fully specified work with a clear pass/fail" even when their body
 is excellent, because what they produce is a **shape other issues copy** rather than a
-behavior a test pins down. Hand the step 3 implementation to **`architect`** when the
-issue is any of:
+behavior a test pins down. Say so in the step 3 prompt, and judge the returned shape
+itself, not only its checks, when the issue is any of:
 
 - **Architecture or a skeleton** — the directory layout, the app/router skeleton, the
   composition root, a zone or module boundary.
@@ -154,30 +142,26 @@ issue is any of:
 
 The test is not difficulty, it is **blast radius**: would a wrong call here be cheap to
 correct in its own follow-up, or would it be copied by every issue after it? Only the
-second earns `architect`.
+second is foundational.
 
 Signals visible before spawning, straight off `issue_digest.py`: an `unblocks×N` of 2 or
 more, a `foundation`/`schema`/`interface` signal, or a Done-means written as a structure
 to establish rather than a behavior to observe. Any one of those is a reason to look;
 the blast-radius test decides.
 
-Everything else stays on `executor` — which is most of a backlog: bug fixes, removals,
-mechanical rewrites, config edits, documentation that follows a shape already settled,
-and any issue whose Done-means is a command that passes. A removal-only issue is
-`executor` even when it is `P0` and unblocks the whole chain — deleting what a decision
-already condemned carries no design in it.
+Everything else is most of a backlog: bug fixes, removals, mechanical rewrites, config
+edits, documentation that follows a shape already settled, and any issue whose
+Done-means is a command that passes. A removal-only issue is not foundational even when
+it is `P0` and unblocks the whole chain — deleting what a decision already condemned
+carries no design in it.
 
-The same escalation applies to a resume/patch run: it stays on the tier the first run
-used — continuing that same agent where the host allows — because a foundation the first
-run got half-right is exactly where the remaining judgment sits.
-
-Where tiers exist, implementation stays delegated even when this session could do it
-itself — bought for context isolation: the diff and the repo exploration are never
-needed in the main context again once this session has judged the result.
+Where the host has sub-agents, implementation stays delegated even when this session
+could do it itself — bought for context isolation: the diff and the repo exploration are
+never needed in the main context again once this session has judged the result.
 
 ### The floor: too small to delegate
 
-That exception buys context isolation, and an issue with almost no context to isolate
+Delegation buys context isolation, and an issue with almost no context to isolate
 does not repay it. Below a certain size the handoff costs more than the work: writing a
 self-contained prompt, waiting, reading the report, then re-deriving enough of the diff
 to judge it — for a change this session could have made and verified in a couple of
@@ -200,7 +184,7 @@ that the run implemented it directly, so the choice is visible rather than looki
 a skipped step.
 
 Everything above that floor — anything with a file to find, a module to read, or a test
-to design — stays delegated wherever tiers exist.
+to design — stays delegated wherever the host has sub-agents.
 
 ## What parallel mode costs
 
