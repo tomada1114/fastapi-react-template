@@ -81,14 +81,14 @@ checkout and leave it dirty — the exact state
 
 The review itself reads `<base>...<branch>` from the shared object store and is safe
 from anywhere; only the writing half is not. So in parallel mode: review each branch
-without `--fix`, triage the whole batch, then spawn one `executor` fix run per branch
+without `--fix`, triage the whole batch, then spawn one fix run per branch
 with accepted findings, scoped to that branch's worktree, using
 [agent-review-fix.md](agent-review-fix.md).
 
 ## `/code-review` cannot be launched
 
 Host won't let this session run the slash command → one independent, **read-only**
-`architect` sub-agent against the branch, using
+sub-agent against the branch, using
 [agent-review-fallback.md](agent-review-fallback.md), triaged the same way. Never
 re-read your own diff and call that a review.
 
@@ -101,9 +101,9 @@ branch's CI runs before starting `ci_watch.sh`.
 
 ## CI fails
 
-Fill [agent-ci-repair.md](agent-ci-repair.md) and run it — inline, or by `executor` for
-attempts 1–2 and `architect` once the same failure has survived two attempts in a row
-(the second attempt continues the first agent where the host allows) — its work
+Fill [agent-ci-repair.md](agent-ci-repair.md) and run it — inline, or by a sub-agent
+(the second attempt continues the first agent where the host allows; a fresh one once the
+same failure has survived two attempts in a row) — its work
 directory set to whichever checkout holds the branch: the main checkout in serial mode,
 that issue's worktree in parallel mode. Up to **3 attempts**. `PUSHED: no` ends the
 loop.

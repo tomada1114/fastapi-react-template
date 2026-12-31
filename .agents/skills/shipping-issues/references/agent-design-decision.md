@@ -1,7 +1,7 @@
 # Design decision (brief)
 
 Used at [SKILL.md step 8b](../SKILL.md#8b-unblock-held-designs-in-the-background), one
-design-blocked issue per brief: handed to **`architect`** in the background where the
+design-blocked issue per brief: handed to a sub-agent in the background where the
 host reports background completion, otherwise followed inline by this session.
 
 This is the only brief in this skill that writes to GitHub, and only two writes: one

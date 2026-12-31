@@ -55,7 +55,7 @@ unrecognized first token makes the whole string the target and silently reuses t
 effort. Never `low`, `xhigh`, `max` or `ultra`. The session is serial on one branch, so
 `--fix` is safe here.
 
-If the host cannot launch `/code-review`, run one **read-only** `architect` sub-agent in
+If the host cannot launch `/code-review`, run one **read-only** sub-agent in
 the foreground against `git diff <base>...HEAD`, in a context that did not write the
 change: it reports defects (file, line, what is wrong, why it matters, with a severity
 and confidence), not patches, and edits nothing. Never re-read your own diff and call

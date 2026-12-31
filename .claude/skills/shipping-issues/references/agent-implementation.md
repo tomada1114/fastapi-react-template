@@ -1,13 +1,11 @@
 # Implementation (brief)
 
-Used at [SKILL.md step 3](../SKILL.md#3-implement), one issue per brief. Handed to
-**`executor`** by default, and to **`architect`** when the issue is foundational —
-architecture or a skeleton, an interface/port/schema, or a skill, instruction file, or
-gate whose shape the rest of the backlog copies. The test is blast radius, not
-difficulty:
-[cost-discipline.md#the-foundation-exception-architect-for-what-the-backlog-builds-on](cost-discipline.md#the-foundation-exception-architect-for-what-the-backlog-builds-on).
-A resume/patch run stays on the tier its first run used, continuing the same agent where
-the host allows.
+Used at [SKILL.md step 3](../SKILL.md#3-implement), one issue per brief. When the issue
+is foundational — architecture or a skeleton, an interface/port/schema, or a skill,
+instruction file, or gate whose shape the rest of the backlog copies — say so in
+`<task>`. The test is blast radius, not difficulty:
+[cost-discipline.md#foundational-issues-what-the-backlog-builds-on](cost-discipline.md#foundational-issues-what-the-backlog-builds-on).
+A resume/patch run continues the same agent where the host allows.
 
 ```
 Implement GitHub issue #{n} in {owner}/{repo}. Once you return, your branch is

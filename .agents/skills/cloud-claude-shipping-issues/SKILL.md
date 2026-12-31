@@ -116,7 +116,7 @@ Before any PR exists, one pass, with `just verify` green: `/code-review medium <
 (**effort first, branch second**; `medium` always, `high` only for a change that can lose
 or corrode existing data or when the user asked; never `low`, `xhigh`, `max` or `ultra`).
 The session is serial on one branch, so `--fix` is safe. Host won't launch it → one
-read-only fresh-context `architect`, never your own diff re-read. Triage every finding,
+read-only fresh-context sub-agent, never your own diff re-read. Triage every finding,
 read what `--fix` changed, re-verify, push, record `review`
 ([how](references/review-ci-merge.md#the-review)).
 

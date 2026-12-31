@@ -51,12 +51,10 @@ number or `--include-design` ([2b](#2b-decide-a-design-that-gates-the-pick)).
   equivalent (`mv` into the holding area, not `rm`), else defer it to the one end-of-run
   confirmation, else run it mid-run only when the issue cannot move without it
   ([closing-out.md](references/closing-out.md#approval-gated-commands)).
-- **Inline by default; tiers by name.** On a host with named sub-agents (AGENTS.md
-  "Sub-agents"), a brief (`references/agent-*.md`) may go to the `executor`,
-  `architect`, or `scout` tier [cost-discipline.md](references/cost-discipline.md#tier-assignment)
-  names — by tier name, never a bare model name; `worker` for tool-free drafting from a
-  complete brief (follow-up issue bodies, a PR body). A patch round or repeat CI repair
-  on the same tier continues the same agent where the host allows.
+- **Inline by default; no spawn names a model.** On a host with sub-agents, a brief
+  (`references/agent-*.md`) may go to one, which inherits this session's model and
+  effort ([what is delegated](references/cost-discipline.md#what-is-delegated)). A patch
+  round or second CI repair continues the same agent where the host allows.
 - **State lives in `<runstate>`** ([run-record.md](references/run-record.md)), never
   inside a checkout — an untracked path there is a hard stop. Record each event as it
   happens with `scripts/run_record.py`; **re-read `<runstate>/run.md` after a context
@@ -101,15 +99,16 @@ A design-blocked issue taken on deliberately: settle, record and clear it before
 The plan proposes, this step decides: check each issue's real reach against `touches=`
 ([dependency-triage.md](references/dependency-triage.md#parallel-vs-sequential-all-mode)).
 Where step 2's research groups and `plan.py`'s grouping disagree, take the narrower (a
-second opinion, not a tie-break). Shrinking never needs asking; no named tiers → serial.
+second opinion, not a tie-break). Shrinking never needs asking; no sub-agents → serial.
 
 ### 3. Implement
 
 **Read [implement-and-review.md](references/implement-and-review.md) first.** Cut the
 branch and take a baseline (parallel: `worktree_setup.sh`, the first worktree alone).
-Run [agent-implementation.md](references/agent-implementation.md) per issue —
-`executor`, or `architect` when foundational — and **judge
-each result here**, `ACCEPTANCE` first. At most 2 patch rounds on the same tier; a third miss is `NEEDS-CLARIFICATION`.
+Run [agent-implementation.md](references/agent-implementation.md) per issue and **judge
+each result here**, `ACCEPTANCE` first, and the shape itself when the issue is
+[foundational](references/cost-discipline.md#foundational-issues-what-the-backlog-builds-on).
+At most 2 patch rounds; a third miss is `NEEDS-CLARIFICATION`.
 
 ### 4. Review the branch
 
@@ -119,7 +118,7 @@ no re-review. `/code-review medium <branch> --fix` — **effort first, branch se
 the user asked, never `low`, `xhigh`, `max` or `ultra`
 ([why](references/cost-discipline.md#code-review-effort)). **`--fix` is serial-mode
 only** ([why](references/recovery.md#--fix-and-why-it-is-serial-mode-only)): in parallel
-mode review without it, one `executor` per branch with accepted findings (`F1`, `F2`, …)
+mode review without it, one sub-agent per branch with accepted findings (`F1`, `F2`, …)
 from [agent-review-fix.md](references/agent-review-fix.md). No `/code-review` →
 [agent-review-fallback.md](references/agent-review-fallback.md). Triage, fix pass, record:
 [implement-and-review.md](references/implement-and-review.md#running-the-review).
@@ -159,7 +158,7 @@ before filing anything**; it holds the `file_followup.py` call. File right after
 Every issue filed `--needs-design`, plus step 1's `needs-design:`, gets one
 [agent-design-decision.md](references/agent-design-decision.md)
 ([queue and recording](references/delegation-templates.md#design-decision-step-8b)). Where
-the host reports background completion, hand each to `architect` in the background and
+the host reports background completion, hand each to a background sub-agent and
 keep shipping — cap 3 in flight, start the next as each returns. Otherwise decide inline,
 between issues: this run's own filings plus **at most 3** backlog designs; the rest are
 step 10 lines ("not decided this run"). `DEFERRED` keeps the label; its question → step 10.

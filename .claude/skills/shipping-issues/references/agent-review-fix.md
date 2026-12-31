@@ -2,7 +2,7 @@
 
 Used at [SKILL.md step 4](../SKILL.md#4-review-the-branch) in parallel mode — only for
 findings this session has already read and accepted
-([triage](implement-and-review.md#triaging-the-findings)), one **`executor`** per branch
+([triage](implement-and-review.md#triaging-the-findings)), one sub-agent per branch
 that has any, in that branch's own `{workdir}`.
 
 `/code-review --fix` writes to the session's own working tree, which in parallel mode is

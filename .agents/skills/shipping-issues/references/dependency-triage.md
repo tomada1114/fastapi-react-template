@@ -151,7 +151,7 @@ Two paths lead here, and they differ only in who decides and when:
   the critical path, before step 3.
 - **background — [step 8b](../SKILL.md#8b-unblock-held-designs-in-the-background)**, for
   every _other_ design-blocked issue: the ones this run just filed and the ones already
-  sitting in the backlog. An `architect` sub-agent decides each one while this session
+  sitting in the backlog. A sub-agent decides each one while this session
   keeps shipping, and does 1–2 and 4 below itself — on a host that reports background
   completion. Elsewhere this session decides each one inline, the same way, at the point
   step 8b names.
